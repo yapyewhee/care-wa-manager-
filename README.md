@@ -1,18 +1,26 @@
-# CARE WA Manager
+# CARE WA MANAGER
 
-A private, single-admin dashboard for maintaining an inventory of WhatsApp accounts and recording routine account-health checks.
+Minimal personal dashboard for a single administrator to register 50+ WhatsApp accounts, manually record account-health checks, manage daily device-care tasks, view a maintenance history, and export a JSON backup.
 
-## Scope
+## Current version
 
-- Manage account labels and masked identifiers (do not store passwords, QR payloads, session cookies, or authentication tokens).
-- Manually record connection state and last-checked time.
-- Daily maintenance checklist and reminder notes.
-- Account history and exportable backup.
+- Account register with search and status filters.
+- Manual status values: normal, needs check, offline.
+- Daily checklist and browser notification reminder.
+- Maintenance history and JSON export.
+- Current app storage is this browser's local storage. It is not yet synchronized to Supabase.
+- Supabase owner-scoped schema is included in `supabase/schema.sql` for the next integration step.
 
 ## Important limitations
 
-This project does not log in to, automate, or simulate activity on WhatsApp accounts. A normal WhatsApp phone QR code does not provide a supported general-purpose API for remotely monitoring 50+ accounts. Connection status in this dashboard is manually recorded unless a documented, authorized integration is added.
+This app does not connect to WhatsApp accounts or inspect their live session state. The status is entered manually by the administrator. It does not send messages, simulate conversations, generate artificial engagement, or bypass platform limits. Browser reminders only run while the app is open and browser notifications are permitted.
 
-## Deployment status
+Do not store WhatsApp passwords, QR contents, authentication tokens, session cookies, or Supabase service-role keys in this app or repository.
 
-Initial repository setup. Supabase authentication, database schema, and hosting configuration must be configured before the app is production-ready.
+## Deploy
+
+Import this repository into Vercel. Framework preset: Next.js. Build command: `npm run build`. No environment variables are required for this local-storage-only starter version.
+
+## Supabase integration
+
+The SQL file is a starter schema, not an activated integration. Review it and apply it only to a dedicated or intentionally isolated Supabase project. Cloud sync and authentication must be implemented and tested before relying on it for durable cross-device storage.
